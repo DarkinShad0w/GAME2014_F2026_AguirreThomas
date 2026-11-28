@@ -6,11 +6,6 @@ public class GameSoundManager : MonoBehaviour
 {
     public static GameSoundManager Instance { get; private set; }
 
-    [Header("Listens to")]
-    [SerializeField] private PlayerHealth playerHealth;
-    [SerializeField] private PlayerShooter playerShooter;
-
-
     [Header("Music")]
     [SerializeField] private AudioClip musicClip;
     [SerializeField, Range(0f, 1f)] private float musicVolume = 0.5f;
@@ -51,34 +46,6 @@ public class GameSoundManager : MonoBehaviour
 
         sfxSource = gameObject.AddComponent<AudioSource>();
         sfxSource.playOnAwake = false;
-    }
-
-    private void OnEnable()
-    {
-        if (playerHealth != null)
-        {
-            playerHealth.HealthChanged += OnHealthChanged;
-            playerHealth.Died += OnPlayerDied;
-        }
-
-        if (playerShooter != null)
-            playerShooter.Fired += OnShot;
-
-        Enemy.Killed += OnEnemyKilled;
-    }
-
-    private void OnDisable()
-    {
-        if (playerHealth != null)
-        {
-            playerHealth.HealthChanged -= OnHealthChanged;
-            playerHealth.Died -= OnPlayerDied;
-        }
-
-        if (playerShooter != null)
-            playerShooter.Fired -= OnShot;
-
-        Enemy.Killed -= OnEnemyKilled;
     }
 
     void Start()

@@ -13,6 +13,10 @@ public class EnemyBehaviour : MonoBehaviour
     [SerializeField] protected float wallCheckDistance = 0.1f;
     [SerializeField] protected float turnCooldown = 0.2f;
 
+    [Header("Damage")]
+    [SerializeField] protected bool damagePlayerOnTouch = true;
+    [SerializeField] protected int damageAmount = 1;
+
     [Header("Visuals")]
     [SerializeField] protected bool flipSprite = true;
     [SerializeField] protected bool spriteFacesRight = true;
@@ -42,7 +46,26 @@ public class EnemyBehaviour : MonoBehaviour
 
         if (ShouldTurn())
             Turn();
-        rb.linearVelocity = new Vector2(direction * moveSpeed, rb.linearVelocityY);
+
+        Move();
+    }
+
+    protected virtual void OnTriggerEnter2D(Collider2D other)
+    {
+        TryTouchPlayer(other);
+    }
+
+    protected virtual void OnTriggerStay2D(Collider2D other)
+    {
+        TryTouchPlayer(other);
+    }
+
+    private void TryTouchPlayer(Collider2D other)
+    {
+        PlayerHealth player = other.GetComponentInParent<PlayerHealth>();
+
+        if (player != null)
+            OnTouchPlayer(player);
     }
 
     protected virtual void Move()
@@ -66,6 +89,12 @@ public class EnemyBehaviour : MonoBehaviour
         direction = -direction;
         lastTurnTime = Time.time;
         UpdateSprite();
+    }
+
+    protected virtual void OnTouchPlayer(PlayerHealth player)
+    {
+        if (damagePlayerOnTouch)
+            player.TakeDamage(damageAmount);
     }
 
     protected virtual void UpdateSprite()
@@ -96,6 +125,16 @@ public class EnemyBehaviour : MonoBehaviour
     }
 
     private float FrontX(Bounds bounds) => direction > 0 ? bounds.max.x : bounds.min.x;
+
+    protected Collider2D GetBodyCollider()
+    {
+        foreach (Collider2D c in GetComponents<Collider2D>())
+        {
+            if (!c.isTrigger)
+                return c;
+        }
+        return GetComponent<Collider2D>();
+    }
 
     // ------ Gizmos ------
     protected virtual void OnDrawGizmosSelected()

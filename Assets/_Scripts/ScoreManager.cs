@@ -10,16 +10,6 @@ public class ScoreManager : MonoBehaviour
     public event Action<int> ScoreChanged;
     public int Score { get; private set; }
 
-    private void OnEnable()
-    {
-        Enemy.Killed += AddScore;
-    }
-
-    private void OnDisable()
-    {
-        Enemy.Killed -= AddScore;
-    }
-
     void Start()
     {
         UpdateText();

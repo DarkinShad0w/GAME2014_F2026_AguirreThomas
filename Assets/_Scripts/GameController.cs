@@ -83,18 +83,6 @@ public class GameController : MonoBehaviour
         }
     }
 
-    private void OnEnable()
-    {
-        if (playerHealth != null)
-            playerHealth.Died += OnPlayerDied;
-    }
-
-    private void OnDisable()
-    {
-        if (playerHealth != null)
-            playerHealth.Died -= OnPlayerDied;
-    }
-
     private void Spawn()
     {
         Spawnable chosen = PickWeighted();
