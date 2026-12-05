@@ -4,7 +4,7 @@ public class PlayerRespawn : MonoBehaviour
 {
     [SerializeField] private bool respawnOnFall = true;
     [SerializeField] private float fallLimitY = -10f;
-    [SerializeField] private float gizmoWidth = 200f;
+    //[SerializeField] private float gizmoWidth = 200f;
     [SerializeField] private Color fallLineColor = Color.red;
 
     private Rigidbody2D rb;
@@ -35,7 +35,7 @@ public class PlayerRespawn : MonoBehaviour
         respawnPosition = position;
     }
 
-    private void OnDrawGizmos()
+    /*private void OnDrawGizmos()
     {
         if (!respawnOnFall)
             return;
@@ -55,5 +55,5 @@ public class PlayerRespawn : MonoBehaviour
             Gizmos.color = Color.cyan;
             Gizmos.DrawWireSphere(respawnPosition, 0.5f);
         }
-    }
+    }*/
 }
