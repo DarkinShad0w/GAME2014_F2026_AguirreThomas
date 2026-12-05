@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -10,6 +11,7 @@ public class PlayerHealth : MonoBehaviour
     [Header("Events")]
     public UnityEvent onDamaged;
     public UnityEvent onDied;
+    public event Action<int, int> HealthChanged;
 
     private PlayerRespawn respawn;
     private SpriteRenderer spriteRenderer;
@@ -42,7 +44,7 @@ public class PlayerHealth : MonoBehaviour
 
         currentHealth = Mathf.Max(currentHealth - amount, 0);
         invincibleUntil = Time.time + invincibilityTime;
-
+        HealthChanged?.Invoke(currentHealth, maxHealth);
         onDamaged?.Invoke();
 
         if (currentHealth == 0)
@@ -50,6 +52,7 @@ public class PlayerHealth : MonoBehaviour
             onDied?.Invoke();
             respawn.Respawn();
             currentHealth = maxHealth;
+            HealthChanged?.Invoke(currentHealth, maxHealth);
         }
     }
 }

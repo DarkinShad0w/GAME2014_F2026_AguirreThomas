@@ -1,8 +1,10 @@
-using UnityEditor.PackageManager.UI;
+using System;
 using UnityEngine;
 
 public class ShooterEnemy : EnemyBehaviour
 {
+    public static event Action Shot;
+
     [Header("Shooting")]
     [SerializeField] private Bullet bulletPrefab;
     [SerializeField] private Transform firePoint;
@@ -24,6 +26,7 @@ public class ShooterEnemy : EnemyBehaviour
             firePointLocal = firePoint.localPosition;
 
         detector = GetComponent<PlayerDetector>();
+
         if (detector == null)
         {
             Debug.LogWarning($"{name}: AdvancedEnemy needs a PlayerDetector component.", this);
@@ -79,12 +82,13 @@ public class ShooterEnemy : EnemyBehaviour
         }
 
         Vector2 spawn = FirePosition();
-        Vector2 dir = aimAtPlayer
-            ? (detector.TargetPoint - spawn).normalized
+        Vector2 dir = aimAtPlayer ? (detector.TargetPoint - spawn).normalized
             : Vector2.right * direction;
 
         Bullet bullet = Instantiate(bulletPrefab, spawn, Quaternion.identity);
         bullet.Launch(dir, bulletSpeed);
+
+        Shot?.Invoke();
     }
 
     private Vector2 FirePosition()
