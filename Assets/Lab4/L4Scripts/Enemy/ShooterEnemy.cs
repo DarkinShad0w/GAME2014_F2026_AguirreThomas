@@ -1,12 +1,27 @@
+using UnityEditor.PackageManager.UI;
 using UnityEngine;
 
 public class ShooterEnemy : EnemyBehaviour
 {
+    [Header("Shooting")]
+    [SerializeField] private Bullet bulletPrefab;
+    [SerializeField] private Transform firePoint;
+    [SerializeField] private float bulletSpeed = 8f;
+    [SerializeField] private float timeBetweenShots = 1.5f;
+    [SerializeField] private float firstShotDelay = 0.3f;
+    [SerializeField] private bool aimAtPlayer = true;
+    [SerializeField] private bool facePlayer = true;
+
     private PlayerDetector detector;
+    private Vector3 firePointLocal;
+    private float shootTimer;
 
     protected override void Awake()
     {
         base.Awake();
+
+        if (firePoint != null)
+            firePointLocal = firePoint.localPosition;
 
         detector = GetComponent<PlayerDetector>();
         if (detector == null)
@@ -28,9 +43,21 @@ public class ShooterEnemy : EnemyBehaviour
         }
     }
 
-    protected override void FixedUpdate()
+    private void Update()
     {
-        base.FixedUpdate();
+        if (detector == null || !detector.CanSeePlayer || detector.Player == null)
+            return;
+
+        if (facePlayer)
+            FacePlayer();
+
+        shootTimer -= Time.deltaTime;
+
+        if (shootTimer <= 0f)
+        {
+            Shoot();
+            shootTimer = timeBetweenShots;
+        }
     }
 
     protected override void Move()
@@ -43,14 +70,45 @@ public class ShooterEnemy : EnemyBehaviour
         return false;
     }
 
-    protected override void OnTouchPlayer(PlayerHealth player)
+    private void Shoot()
     {
-        base.OnTouchPlayer(player);
+        if (bulletPrefab == null)
+        {
+            Debug.LogWarning($"{name}: no Bullet Prefab assigned.", this);
+            return;
+        }
+
+        Vector2 spawn = FirePosition();
+        Vector2 dir = aimAtPlayer
+            ? (detector.TargetPoint - spawn).normalized
+            : Vector2.right * direction;
+
+        Bullet bullet = Instantiate(bulletPrefab, spawn, Quaternion.identity);
+        bullet.Launch(dir, bulletSpeed);
+    }
+
+    private Vector2 FirePosition()
+    {
+        if (firePoint == null)
+            return transform.position;
+
+        Vector3 local = new Vector3(Mathf.Abs(firePointLocal.x) * direction, firePointLocal.y, 0f);
+        return transform.TransformPoint(local);
+    }
+
+    private void FacePlayer()
+    {
+        float dx = detector.Player.position.x - transform.position.x;
+        int wanted = dx >= 0f ? 1 : -1;
+
+        if (wanted != direction)
+            Turn();
     }
 
     private void OnPlayerDetected()
     {
         Debug.Log($"{name} detected the player!", this);
+        shootTimer = firstShotDelay;
     }
 
     private void OnPlayerLost()
@@ -58,8 +116,12 @@ public class ShooterEnemy : EnemyBehaviour
         Debug.Log($"{name} lost sight of the player.", this);
     }
 
-  /*  protected override void OnDrawGizmosSelected() 
+    protected override void OnDrawGizmosSelected()
     {
+        if (firePoint == null)
+            return;
 
-    }*/
+        Gizmos.color = Color.magenta;
+        Gizmos.DrawWireSphere(firePoint.position, 0.1f);
+    }
 }

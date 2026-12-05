@@ -18,7 +18,7 @@ public class GameSoundManager : MonoBehaviour
     [SerializeField] private AudioClip playerHitClip;
     [SerializeField, Range(0f, 1f)] private float playerHitVolume = 1f;
 
-    [SerializeField] private AudioClip playerDeathClip;
+    /*[SerializeField] private AudioClip playerDeathClip;
     [SerializeField, Range(0f, 1f)] private float playerDeathVolume = 1f;
 
     [SerializeField] private AudioClip enemyDeathClip;
@@ -29,7 +29,7 @@ public class GameSoundManager : MonoBehaviour
 
     [SerializeField] private AudioClip clickClip;
     [SerializeField, Range(0f, 1f)] private float clickVolume = 1f;
-    [SerializeField, Min(0f)] private float maxLoadDelay = 0.4f;
+    [SerializeField, Min(0f)] private float maxLoadDelay = 0.4f;*/
 
     private AudioSource musicSource;
     private AudioSource sfxSource;
@@ -73,16 +73,16 @@ public class GameSoundManager : MonoBehaviour
             Play(playerHitClip, playerHitVolume);
     }
 
-    private void OnPlayerDied()
+    /*private void OnPlayerDied()
     {
         musicSource.Stop();
         Play(playerDeathClip, playerDeathVolume);
 
         if (gameOverMusicClip != null)
             PlayMusic(gameOverMusicClip);
-    }
+    }*/
 
-    private void OnEnemyKilled(int points)
+    /*private void OnEnemyKilled(int points)
     {
         Play(enemyDeathClip, enemyDeathVolume);
     }
@@ -95,9 +95,9 @@ public class GameSoundManager : MonoBehaviour
     public void PlayClick()
     {
         Play(clickClip, clickVolume);
-    }
+    }*/
 
-    public void PlayClickAndLoad(string sceneName)
+    /*public void PlayClickAndLoad(string sceneName)
     {
         if (loading)
             return;
@@ -106,15 +106,15 @@ public class GameSoundManager : MonoBehaviour
 
         PlayClick();
         StartCoroutine(LoadAfterClick(sceneName));
-    }
+    }*/
 
-    private IEnumerator LoadAfterClick(string sceneName)
+ /*   private IEnumerator LoadAfterClick(string sceneName)
     {
         float wait = clickClip != null ? Mathf.Min(clickClip.length, maxLoadDelay) : 0f;
         yield return new WaitForSecondsRealtime(wait);
 
         SceneManager.LoadScene(sceneName);
-    }
+    }*/
 
     private void Play(AudioClip clip, float volume)
     {

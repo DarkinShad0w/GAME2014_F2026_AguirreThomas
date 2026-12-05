@@ -22,6 +22,7 @@ public class PlayerDetector : MonoBehaviour
 
     public bool CanSeePlayer { get; private set; }
     public Transform Player { get; private set; }
+    public Vector2 TargetPoint { get; private set; }
 
     private EnemyBehaviour enemy;
     private float checkTimer;
@@ -88,6 +89,7 @@ public class PlayerDetector : MonoBehaviour
             return false;
 
         Player = hit.attachedRigidbody != null ? hit.attachedRigidbody.transform : hit.transform;
+        TargetPoint = lastTargetPoint;
         lastCheckSaw = true;
         return true;
     }
