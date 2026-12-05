@@ -27,7 +27,7 @@ public class EnemyBehaviour : MonoBehaviour
     protected int direction;
     protected float lastTurnTime;
 
-    public int Direction => direction;
+    public int Direction => direction != 0 ? direction : (startMovingRight ? 1 : -1);
     public bool IsGrounded { get; private set; }
 
     protected virtual void Awake()
