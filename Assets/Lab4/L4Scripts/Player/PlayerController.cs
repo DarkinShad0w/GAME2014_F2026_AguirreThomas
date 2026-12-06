@@ -88,6 +88,11 @@ public class PlayerController : MonoBehaviour
         isGrounded = false;
     }
 
+    public void ResetJumps()
+    {
+        jumpsLeft = maxJumps;
+    }
+
     private bool CheckGrounded()
     {
         if (groundCheck == null)
