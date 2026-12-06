@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class MovingPlatform : MonoBehaviour
 {
+    public enum MoveDirection { Vertical, Horizontal }
+
+    [SerializeField] private MoveDirection direction = MoveDirection.Vertical;
     [SerializeField] private float moveDistance = 3f;
     [SerializeField] private float speed = 2f;
     [SerializeField] private float waitTime = 0.5f;
@@ -27,7 +30,7 @@ public class MovingPlatform : MonoBehaviour
         rb.interpolation = RigidbodyInterpolation2D.Interpolate;
 
         startPos = rb.position;
-        endPos = startPos + Vector2.up * moveDistance;
+        endPos = startPos + Axis() * moveDistance;
         target = endPos;
         waitTimer = startDelay;
     }
@@ -90,14 +93,21 @@ public class MovingPlatform : MonoBehaviour
         touching.Remove(collision.collider);
     }
 
+    private Vector2 Axis()
+    {
+        return direction == MoveDirection.Horizontal ? Vector2.right : Vector2.up;
+    }
+
     private void OnDrawGizmosSelected()
     {
         Collider2D c = col != null ? col : GetComponent<Collider2D>();
         Vector3 start = Application.isPlaying ? (Vector3)startPos : transform.position;
-        Vector3 end = start + Vector3.up * moveDistance;
+        Vector3 end = start + (Vector3)Axis() * moveDistance;
         Vector3 size = c != null ? c.bounds.size : Vector3.one;
         Vector3 offset = c != null ? c.bounds.center - transform.position : Vector3.zero;
-        if (Application.isPlaying) offset = c.bounds.center - (Vector3)rb.position;
+
+        if (Application.isPlaying) 
+            offset = c.bounds.center - (Vector3)rb.position;
 
         Gizmos.color = Color.green;
         Gizmos.DrawLine(start + offset, end + offset);

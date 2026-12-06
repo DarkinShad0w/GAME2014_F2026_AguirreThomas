@@ -5,6 +5,6 @@ public class RestartButtonBehavior : MonoBehaviour
 {
     public void OnRestartButtonPressed()
     {
-        SceneManager.LoadScene("Start");
+        MenuSoundManager.Instance.PlayClickAndLoad("Start");
     }
 }
