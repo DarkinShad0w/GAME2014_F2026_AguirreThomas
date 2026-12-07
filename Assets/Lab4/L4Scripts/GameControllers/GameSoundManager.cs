@@ -109,7 +109,7 @@ public class GameSoundManager : MonoBehaviour
             PlayMusic(gameOverMusicClip);
     }*/
 
-    private void OnEnemyKilled()
+    private void OnEnemyKilled(int points)
     {
         Play(enemyDeathClip, enemyDeathVolume);
     }

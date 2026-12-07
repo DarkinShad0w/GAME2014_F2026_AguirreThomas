@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class EnemyBehaviour : MonoBehaviour
 {
-    public static event Action Killed;
+    public static event Action<int> Killed;
     [Header("Movement")]
     [SerializeField] protected float moveSpeed = 2f;
     [SerializeField] protected bool startMovingRight = true;
@@ -21,6 +21,9 @@ public class EnemyBehaviour : MonoBehaviour
     [Header("Stomp")]
     [SerializeField] protected bool canBeStomped = true;
     [SerializeField] protected float stompBounce = 10f;
+
+    [Header("Score")]
+    [SerializeField] protected int scoreValue = 10;
 
     [Header("Visuals")]
     [SerializeField] protected bool flipSprite = true;
@@ -129,7 +132,7 @@ public class EnemyBehaviour : MonoBehaviour
 
     public virtual void Die()
     {
-        Killed?.Invoke();
+        Killed?.Invoke(scoreValue);
         Destroy(gameObject);
     }
 
