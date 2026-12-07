@@ -306,6 +306,8 @@ MonoBehaviour:
   playerHitVolume: 1
   enemyDeathClip: {fileID: 8300000, guid: 791ffc011170aff4cb200801c42d8ba2, type: 3}
   enemyDeathVolume: 0.8
+  coinClip: {fileID: 8300000, guid: 7421722acce573042b0b0fd1455a4f0e, type: 3}
+  coinVolume: 0.8
 --- !u!114 &24759645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8712,7 +8714,7 @@ Transform:
   m_GameObject: {fileID: 5242143931260235565}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0.7, y: -3.449, z: 0}
+  m_LocalPosition: {x: 76.48, y: -3.449, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

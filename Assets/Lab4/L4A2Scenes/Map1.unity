@@ -299,13 +299,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameSoundManager
   playerHealth: {fileID: 999874370}
   musicClip: {fileID: 8300000, guid: 6de1de68051e3214e90cc61f171d9ac3, type: 3}
-  musicVolume: 0.5
+  musicVolume: 0.15
   shootClip: {fileID: 8300000, guid: 23c69a2635e5a9042bf663dfab7e6003, type: 3}
   shootVolume: 0.6
   playerHitClip: {fileID: 8300000, guid: 5c6d8e8698dbfd046b7d22cc7504d097, type: 3}
   playerHitVolume: 1
   enemyDeathClip: {fileID: 8300000, guid: 791ffc011170aff4cb200801c42d8ba2, type: 3}
   enemyDeathVolume: 0.8
+  coinClip: {fileID: 8300000, guid: 7421722acce573042b0b0fd1455a4f0e, type: 3}
+  coinVolume: 1
 --- !u!114 &24759645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -8864,10 +8866,6 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8115921354628295119, guid: 4bba93a1a49592c498eaaa0c57a78f62, type: 3}
-      propertyPath: stompBounce
-      value: 4
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8949,7 +8947,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4550017629713908338, guid: 78023b586b8220a47b8be0f00efd0d93, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.6
+      value: 75.7
       objectReference: {fileID: 0}
     - target: {fileID: 4550017629713908338, guid: 78023b586b8220a47b8be0f00efd0d93, type: 3}
       propertyPath: m_LocalPosition.y
@@ -9004,10 +9002,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Enemy
       objectReference: {fileID: 0}
-    - target: {fileID: 8273670361496664520, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
-      propertyPath: stompBounce
-      value: 4
-      objectReference: {fileID: 0}
     - target: {fileID: 9063099314554895961, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.93398
@@ -9051,37 +9045,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 4224427075444302826, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 8804973658652748583}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
 --- !u!4 &8804973658652748581 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 9063099314554895961, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
   m_PrefabInstance: {fileID: 8804973658652748580}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &8804973658652748582 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 4224427075444302826, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
-  m_PrefabInstance: {fileID: 8804973658652748580}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &8804973658652748583
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8804973658652748582}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 13743a4157f932846b75fd6ca9e560c3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EnemyLoot
-  healthPickupPrefab: {fileID: 2407905902855622287, guid: db44c3a1fef48cf4094db1b56891a814, type: 3}
-  coinPrefab: {fileID: 4799460875264358547, guid: 89e1a8831ef2f7f4bb43a3cb6d6fa16d, type: 3}
-  coinChance: 0.5
-  spawnOffset: {x: 0, y: 0.5}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

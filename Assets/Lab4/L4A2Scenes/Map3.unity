@@ -368,6 +368,8 @@ MonoBehaviour:
   playerHitVolume: 1
   enemyDeathClip: {fileID: 8300000, guid: 791ffc011170aff4cb200801c42d8ba2, type: 3}
   enemyDeathVolume: 0.8
+  coinClip: {fileID: 8300000, guid: 7421722acce573042b0b0fd1455a4f0e, type: 3}
+  coinVolume: 0.8
 --- !u!114 &24759645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6477,7 +6479,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4550017629713908338, guid: 78023b586b8220a47b8be0f00efd0d93, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -0.7
+      value: 76.9
       objectReference: {fileID: 0}
     - target: {fileID: 4550017629713908338, guid: 78023b586b8220a47b8be0f00efd0d93, type: 3}
       propertyPath: m_LocalPosition.y
