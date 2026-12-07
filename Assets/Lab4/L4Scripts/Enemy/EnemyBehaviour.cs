@@ -3,6 +3,7 @@ using UnityEngine;
 
 public class EnemyBehaviour : MonoBehaviour
 {
+    public static event Action Killed;
     [Header("Movement")]
     [SerializeField] protected float moveSpeed = 2f;
     [SerializeField] protected bool startMovingRight = true;
@@ -16,6 +17,10 @@ public class EnemyBehaviour : MonoBehaviour
     [Header("Damage")]
     [SerializeField] protected bool damagePlayerOnTouch = true;
     [SerializeField] protected int damageAmount = 1;
+
+    [Header("Stomp")]
+    [SerializeField] protected bool canBeStomped = true;
+    [SerializeField] protected float stompBounce = 10f;
 
     [Header("Visuals")]
     [SerializeField] protected bool flipSprite = true;
@@ -64,8 +69,25 @@ public class EnemyBehaviour : MonoBehaviour
     {
         PlayerHealth player = other.GetComponentInParent<PlayerHealth>();
 
-        if (player != null)
+        if (player == null)
+            return;
+
+        if (IsStomp(other))
+            OnStomped(other.attachedRigidbody);
+        else
             OnTouchPlayer(player);
+    }
+
+    private bool IsStomp(Collider2D playerCollider)
+    {
+        if (!canBeStomped)
+            return false;
+
+        Rigidbody2D playerBody = playerCollider.attachedRigidbody;
+        bool falling = playerBody != null && playerBody.linearVelocityY < 0f;
+        bool above = playerCollider.bounds.min.y > col.bounds.center.y;
+
+        return falling && above;
     }
 
     protected virtual void Move()
@@ -95,6 +117,20 @@ public class EnemyBehaviour : MonoBehaviour
     {
         if (damagePlayerOnTouch)
             player.TakeDamage(damageAmount);
+    }
+
+    protected virtual void OnStomped(Rigidbody2D playerBody)
+    {
+        if (playerBody != null)
+            playerBody.linearVelocity = new Vector2(playerBody.linearVelocityX, stompBounce);
+
+        Die();
+    }
+
+    public virtual void Die()
+    {
+        Killed?.Invoke();
+        Destroy(gameObject);
     }
 
     protected virtual void UpdateSprite()

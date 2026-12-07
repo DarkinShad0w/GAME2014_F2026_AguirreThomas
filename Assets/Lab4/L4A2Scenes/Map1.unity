@@ -303,6 +303,8 @@ MonoBehaviour:
   shootVolume: 0.6
   playerHitClip: {fileID: 8300000, guid: 5c6d8e8698dbfd046b7d22cc7504d097, type: 3}
   playerHitVolume: 1
+  enemyDeathClip: {fileID: 8300000, guid: 791ffc011170aff4cb200801c42d8ba2, type: 3}
+  enemyDeathVolume: 0.8
 --- !u!1 &35425843
 GameObject:
   m_ObjectHideFlags: 0
@@ -5156,6 +5158,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8115921354628295119, guid: 4bba93a1a49592c498eaaa0c57a78f62, type: 3}
+      propertyPath: stompBounce
+      value: 4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -5574,6 +5580,10 @@ PrefabInstance:
     - target: {fileID: 4224427075444302826, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
       propertyPath: m_Name
       value: Enemy (2)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273670361496664520, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
+      propertyPath: stompBounce
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 9063099314554895961, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -6152,6 +6162,10 @@ PrefabInstance:
     - target: {fileID: 4224427075444302826, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
       propertyPath: m_Name
       value: Enemy (1)
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273670361496664520, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
+      propertyPath: stompBounce
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 9063099314554895961, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
       propertyPath: m_LocalPosition.x
@@ -8459,18 +8473,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 646155572}
     m_Modifications:
-    - target: {fileID: 1572186832702715328, guid: eb381239df14a0f4385baf5ce3fd561a, type: 3}
-      propertyPath: firePoint
-      value: 
-      objectReference: {fileID: 1739017361189679853}
-    - target: {fileID: 1572186832702715328, guid: eb381239df14a0f4385baf5ce3fd561a, type: 3}
-      propertyPath: bulletSpeed
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 1572186832702715328, guid: eb381239df14a0f4385baf5ce3fd561a, type: 3}
-      propertyPath: bulletPrefab
-      value: 
-      objectReference: {fileID: 1608027321271190858, guid: 3f008dd57bc7e0049b100f6984ae017f, type: 3}
     - target: {fileID: 2755551823573683249, guid: eb381239df14a0f4385baf5ce3fd561a, type: 3}
       propertyPath: m_LocalPosition.x
       value: -4.6560197
@@ -8520,11 +8522,6 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: eb381239df14a0f4385baf5ce3fd561a, type: 3}
---- !u!4 &1739017361189679853 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 3280920614544769270, guid: eb381239df14a0f4385baf5ce3fd561a, type: 3}
-  m_PrefabInstance: {fileID: 1739017361189679852}
-  m_PrefabAsset: {fileID: 0}
 --- !u!4 &1739017361189679854 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2755551823573683249, guid: eb381239df14a0f4385baf5ce3fd561a, type: 3}
@@ -8713,6 +8710,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8115921354628295119, guid: 4bba93a1a49592c498eaaa0c57a78f62, type: 3}
+      propertyPath: stompBounce
+      value: 4
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -8794,7 +8795,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4550017629713908338, guid: 78023b586b8220a47b8be0f00efd0d93, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.9
+      value: 74.8
       objectReference: {fileID: 0}
     - target: {fileID: 4550017629713908338, guid: 78023b586b8220a47b8be0f00efd0d93, type: 3}
       propertyPath: m_LocalPosition.y
@@ -8848,6 +8849,10 @@ PrefabInstance:
     - target: {fileID: 4224427075444302826, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
       propertyPath: m_Name
       value: Enemy
+      objectReference: {fileID: 0}
+    - target: {fileID: 8273670361496664520, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
+      propertyPath: stompBounce
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 9063099314554895961, guid: 0c0764aed9fe2164995d0dbc488c77d6, type: 3}
       propertyPath: m_LocalPosition.x

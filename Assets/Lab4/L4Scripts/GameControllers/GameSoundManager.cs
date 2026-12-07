@@ -21,16 +21,16 @@ public class GameSoundManager : MonoBehaviour
     [SerializeField] private AudioClip playerHitClip;
     [SerializeField, Range(0f, 1f)] private float playerHitVolume = 1f;
 
-    /*[SerializeField] private AudioClip playerDeathClip;
-    [SerializeField, Range(0f, 1f)] private float playerDeathVolume = 1f;
+ /*   [SerializeField] private AudioClip playerDeathClip;
+    [SerializeField, Range(0f, 1f)] private float playerDeathVolume = 1f;*/
 
     [SerializeField] private AudioClip enemyDeathClip;
     [SerializeField, Range(0f, 1f)] private float enemyDeathVolume = 0.8f;
 
-    [SerializeField] private AudioClip coinClip;
-    [SerializeField, Range(0f, 1f)] private float coinVolume = 0.8f;
+/*    [SerializeField] private AudioClip coinClip;
+    [SerializeField, Range(0f, 1f)] private float coinVolume = 0.8f;*/
 
-    [SerializeField] private AudioClip clickClip;
+/*    [SerializeField] private AudioClip clickClip;
     [SerializeField, Range(0f, 1f)] private float clickVolume = 1f;
     [SerializeField, Min(0f)] private float maxLoadDelay = 0.4f;*/
 
@@ -57,6 +57,7 @@ public class GameSoundManager : MonoBehaviour
     private void OnEnable()
     {
         ShooterEnemy.Shot += OnShot;
+        EnemyBehaviour.Killed += OnEnemyKilled;
 
         if (playerHealth != null)
             playerHealth.HealthChanged += OnHealthChanged;
@@ -65,6 +66,7 @@ public class GameSoundManager : MonoBehaviour
     private void OnDisable()
     {
         ShooterEnemy.Shot -= OnShot;
+        EnemyBehaviour.Killed -= OnEnemyKilled;
 
         if (playerHealth != null)
             playerHealth.HealthChanged -= OnHealthChanged;
@@ -107,22 +109,22 @@ public class GameSoundManager : MonoBehaviour
             PlayMusic(gameOverMusicClip);
     }*/
 
-    /*private void OnEnemyKilled(int points)
+    private void OnEnemyKilled()
     {
         Play(enemyDeathClip, enemyDeathVolume);
     }
 
-    private void OnCoinCollected()
+    /*private void OnCoinCollected()
     {
         Play(coinClip, coinVolume);
-    }
+    }*/
 
-    public void PlayClick()
+/*    public void PlayClick()
     {
         Play(clickClip, clickVolume);
     }*/
 
-    /*public void PlayClickAndLoad(string sceneName)
+   /* public void PlayClickAndLoad(string sceneName)
     {
         if (loading)
             return;
@@ -131,15 +133,15 @@ public class GameSoundManager : MonoBehaviour
 
         PlayClick();
         StartCoroutine(LoadAfterClick(sceneName));
-    }*/
+    }
 
- /*   private IEnumerator LoadAfterClick(string sceneName)
-    {
-        float wait = clickClip != null ? Mathf.Min(clickClip.length, maxLoadDelay) : 0f;
-        yield return new WaitForSecondsRealtime(wait);
+       private IEnumerator LoadAfterClick(string sceneName)
+       {
+           float wait = clickClip != null ? Mathf.Min(clickClip.length, maxLoadDelay) : 0f;
+           yield return new WaitForSecondsRealtime(wait);
 
-        SceneManager.LoadScene(sceneName);
-    }*/
+           SceneManager.LoadScene(sceneName);
+       }*/
 
     private void Play(AudioClip clip, float volume)
     {

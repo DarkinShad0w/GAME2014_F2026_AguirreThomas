@@ -46,6 +46,7 @@ GameObject:
   - component: {fileID: 2229591334719670857}
   - component: {fileID: 1572186832702715328}
   - component: {fileID: 2693609051189975758}
+  - component: {fileID: 4765891824123289025}
   m_Layer: 0
   m_Name: Shooting Enemy
   m_TagString: Untagged
@@ -245,11 +246,13 @@ MonoBehaviour:
   turnCooldown: 0.2
   damagePlayerOnTouch: 1
   damageAmount: 1
+  canBeStomped: 1
+  stompBounce: 4
   flipSprite: 0
   spriteFacesRight: 1
-  bulletPrefab: {fileID: 0}
-  firePoint: {fileID: 0}
-  bulletSpeed: 8
+  bulletPrefab: {fileID: 1608027321271190858, guid: 3f008dd57bc7e0049b100f6984ae017f, type: 3}
+  firePoint: {fileID: 3280920614544769270}
+  bulletSpeed: 5
   timeBetweenShots: 1.5
   firstShotDelay: 0.3
   aimAtPlayer: 1
@@ -278,3 +281,49 @@ MonoBehaviour:
     m_Bits: 64
   checkInterval: 0.1
   loseSightDelay: 0.5
+--- !u!61 &4765891824123289025
+BoxCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8895756197212124049}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 1
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0.0051031113, y: -0.10717428}
+  m_SpriteTilingProperty:
+    border: {x: 0, y: 0, z: 0, w: 0}
+    pivot: {x: 0.5, y: 0.5}
+    oldSize: {x: 1.09375, y: 1}
+    newSize: {x: 1, y: 1}
+    adaptiveTilingThreshold: 0.5
+    drawMode: 0
+    adaptiveTiling: 0
+  m_AutoTiling: 0
+  m_Size: {x: 0.92022896, y: 0.78565145}
+  m_EdgeRadius: 0
