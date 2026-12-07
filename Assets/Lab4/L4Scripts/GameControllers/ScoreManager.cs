@@ -21,14 +21,21 @@ public class ScoreManager : MonoBehaviour
     private void OnEnable()
     {
         EnemyBehaviour.Killed += OnEnemyKilled;
+        Coin.Collected += OnCoinCollected;
     }
 
     private void OnDisable()
     {
         EnemyBehaviour.Killed -= OnEnemyKilled;
+        Coin.Collected -= OnCoinCollected;
     }
 
     private void OnEnemyKilled(int points)
+    {
+        AddPoints(points);
+    }
+
+    private void OnCoinCollected(int points)
     {
         AddPoints(points);
     }

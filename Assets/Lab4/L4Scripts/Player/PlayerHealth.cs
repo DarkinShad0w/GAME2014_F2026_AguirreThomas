@@ -21,6 +21,7 @@ public class PlayerHealth : MonoBehaviour
     public int CurrentHealth => currentHealth;
     public int MaxHealth => maxHealth;
     public bool IsInvincible => Time.time < invincibleUntil;
+    public bool IsFull => currentHealth >= maxHealth;
 
     private void Awake()
     {
@@ -35,6 +36,16 @@ public class PlayerHealth : MonoBehaviour
             return;
 
         spriteRenderer.enabled = !IsInvincible || Mathf.Repeat(Time.time * 10f, 1f) > 0.5f;
+    }
+
+    public bool Heal(int amount)
+    {
+        if (amount <= 0 || IsFull)
+            return false;
+
+        currentHealth = Mathf.Min(currentHealth + amount, maxHealth);
+        HealthChanged?.Invoke(currentHealth, maxHealth);
+        return true;
     }
 
     public void TakeDamage(int amount)

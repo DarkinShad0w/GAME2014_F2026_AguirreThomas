@@ -133,6 +133,11 @@ public class EnemyBehaviour : MonoBehaviour
     public virtual void Die()
     {
         Killed?.Invoke(scoreValue);
+        EnemyLoot loot = GetComponent<EnemyLoot>();
+
+        if (loot != null)
+            loot.DropLoot();
+
         Destroy(gameObject);
     }
 
